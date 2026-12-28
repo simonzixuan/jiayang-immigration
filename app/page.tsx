@@ -246,9 +246,6 @@ function Home() {
           </h1>
           <p className="text-[#9B6727] text-lg md:text-xl font-display italic mb-6">{tx.heroSub}</p>
             <p className="text-[#52647C] text-[calc(1rem+2pt)] leading-relaxed mb-3 max-w-xl">{tx.heroDesc}</p>
-            <p className="text-base font-medium text-[#52647C] mb-5">
-              {lang === "zh" ? "RCIC 注册编号" : "RCIC Registration Numbers"}: R529798; R713063
-            </p>
             <div className="flex max-w-2xl flex-wrap gap-2">
               {tx.trustItems.map((item) => (
                 <span key={item} className="shrink-0 rounded-full border border-[#DDE6F0] bg-white/70 px-4 py-2 text-sm text-[#52647C] backdrop-blur">

@@ -25,7 +25,6 @@ export default function NursingLayout({ children }: { children: React.ReactNode 
             <p>5599 Cooney Rd, Unit 2<br />Richmond, BC V6X 0N8, Canada</p>
             <p><a href="tel:+16042386686" className="hover:text-[#C4873A]">+1 (604) 238-6686</a><br /><a href="mailto:jy.simon.ca@gmail.com" className="break-all hover:text-[#C4873A]">jy.simon.ca@gmail.com</a></p>
             <p>WeChat: Kris0214</p>
-            <p className="text-sm text-[#A8B8D0]">{lang === "zh" ? "RCIC 注册编号" : "RCIC Registration Numbers"}: R529798; R713063</p>
           </address>
         </div>
       </section>
