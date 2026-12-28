@@ -77,7 +77,7 @@ const schema = {
   "@context": "https://schema.org",
   "@type": ["LegalService", "LocalBusiness"],
   "name": "佳阳移民 JiaYang Immigration",
-  "image": "https://jiayangimmigration.com/logo.png",
+  "image": "https://jiayangimmigration.com/jiayang-logo.png",
   "description": "Richmond BC RCIC 持牌移民顾问公司，受 CICC 监管，提供难民、家庭团聚、留学、旅游探亲、延期续签、入籍及枫叶卡更新等全面移民服务。",
   "url": "https://jiayangimmigration.com",
   "telephone": "+16042386686",

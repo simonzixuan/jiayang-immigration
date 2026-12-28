@@ -31,19 +31,16 @@ export default function Header() {
     <>
       <nav className="fixed top-0 left-0 right-0 z-[60] border-b border-[#DDE6F0] bg-white/92 shadow-[0_12px_36px_rgba(16,33,59,0.08)] backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 h-[4.5rem] flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3" aria-label={lang === "zh" ? "佳阳移民首页" : "JiaYang Immigration home"}>
+          <Link href="/" className="relative block h-16 w-[224px] shrink-0 overflow-hidden sm:w-[260px]" aria-label={lang === "zh" ? "佳阳移民留学首页" : "Jiayang Immigration and Education home"}>
             <Image
-              src="/logo-icon.png"
-              alt="logo"
-              width={513}
-              height={378}
-              className="object-contain"
-              style={{ width: "64px", height: "47px" }}
+              src="/jiayang-logo.png"
+              alt="佳阳移民留学 · Jiayang Immigration and Education"
+              width={800}
+              height={800}
+              unoptimized
+              className="absolute left-0 h-auto w-full max-w-none -translate-y-1/2"
+              style={{ top: "calc(50% - 5px)" }}
             />
-            <div className="flex flex-col leading-tight">
-              <span className="text-sm font-medium text-[#10213B] tracking-wide">佳阳移民</span>
-              <span className="text-[10px] tracking-[0.2em] uppercase text-[#C4873A]">JiaYang Immigration</span>
-            </div>
           </Link>
           <div className="hidden lg:flex items-center gap-6 text-base text-[#52647C]">
             {links.map(link => (
