@@ -29,9 +29,9 @@ export default function Header() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-[60] border-b border-[#DDE6F0] bg-white/92 shadow-[0_12px_36px_rgba(16,33,59,0.08)] backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 h-[4.5rem] flex items-center justify-between">
-          <Link href="/" className="relative block h-16 w-[224px] shrink-0 overflow-hidden sm:w-[260px]" aria-label={lang === "zh" ? "佳阳移民留学首页" : "Jiayang Immigration and Education home"}>
+      <nav className="fixed top-0 left-0 right-0 z-[60] border-b border-[#DDE6F0] bg-white/92 shadow-[0_3px_18px_rgba(18,56,101,0.04)] backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between">
+          <Link href="/" className="relative block h-16 -ml-[15px] w-[208px] shrink-0 overflow-hidden sm:w-[228px]" aria-label={lang === "zh" ? "佳阳移民留学首页" : "Jiayang Immigration and Education home"}>
             <Image
               src="/jiayang-logo.png"
               alt="佳阳移民留学 · Jiayang Immigration and Education"
@@ -50,7 +50,7 @@ export default function Header() {
             ))}
             <button
               onClick={toggle}
-              className="rounded-full border border-[#C4873A] text-[#9B6727] px-4 py-2 text-sm hover:bg-[#C4873A] hover:text-white transition-colors"
+              className="rounded-full border border-[#9AC9E9] text-[#006EAE] px-4 py-2 text-sm hover:bg-[#006FB7] hover:text-white transition-colors"
             >
               {lang === "zh" ? "EN" : "中文"}
             </button>
@@ -69,7 +69,7 @@ export default function Header() {
       </nav>
 
       {open && (
-        <div className="fixed inset-0 top-[4.5rem] z-50 bg-white flex flex-col items-center justify-center gap-8 lg:hidden">
+        <div className="fixed inset-0 top-20 z-50 bg-white flex flex-col items-center justify-center gap-8 lg:hidden">
           {links.map(link => (
             <Link
               key={link.label}
@@ -82,7 +82,7 @@ export default function Header() {
           ))}
           <button
             onClick={() => { toggle(); setOpen(false) }}
-            className="rounded-full border border-[#C4873A] text-[#9B6727] px-8 py-3 text-base"
+            className="rounded-full border border-[#9AC9E9] text-[#006EAE] px-8 py-3 text-base"
           >
             {lang === "zh" ? "Switch to English" : "切换中文"}
           </button>

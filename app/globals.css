@@ -10,6 +10,10 @@
   font-family: "Times New Roman", Times, var(--font-noto-sans), serif;
 }
 
+.home, .home .font-display, nav {
+  font-family: "Segoe UI", "Microsoft YaHei", var(--font-noto-sans), sans-serif;
+}
+
 body {
   background: #F7F9FC;
   color: #10213B;

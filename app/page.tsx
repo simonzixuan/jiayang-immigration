@@ -220,7 +220,7 @@ function Home() {
   }
 
   return (
-    <main className="flex-1 bg-[#F7F9FC] text-[#10213B]">
+    <main className="home flex-1 bg-[#F7F9FC] text-[#10213B]">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
@@ -233,18 +233,18 @@ function Home() {
       }).replace(/</g, "\\u003c") }} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#F2F6FB] pt-[4.5rem]">
-        <div className="absolute inset-0 z-0 md:left-[39%]" style={{backgroundImage: "url('/hero-bg.jpg')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.48}} />
+      <section className="relative overflow-hidden bg-[#F2F6FB] pt-20">
+        <div className="absolute inset-0 z-0 md:left-[39%]" style={{backgroundImage: "url('/hero-bg.jpg')", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.32, filter: "saturate(0.52)"}} />
         <div className="absolute inset-0 z-0 bg-[linear-gradient(90deg,#F2F6FB_0%,rgba(242,246,251,0.94)_38%,rgba(242,246,251,0.56)_62%,rgba(242,246,251,0.18)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 z-0 h-28 bg-[linear-gradient(180deg,rgba(242,246,251,0)_0%,#F7F9FC_88%)]" />
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 pt-10 pb-28 md:pt-14 md:pb-32 w-full motion-safe:animate-[fade-in-up_0.7s_ease-out_both]">
           <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-x-12 lg:items-start">
           <div className="min-w-0">
-          <p className="text-sm tracking-[0.08em] text-[#9B6727] mb-5">{tx.heroTag}</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#10213B] leading-[1.12] mb-5 max-w-xl">
+          <p className="text-sm tracking-[0.08em] text-[#006EAE] mb-5">{tx.heroTag}</p>
+          <h1 className="font-display text-[31px] sm:text-5xl font-bold text-[#102E50] leading-[1.12] mb-5 max-w-xl">
             {tx.heroTitle}
           </h1>
-          <p className="text-[#9B6727] text-lg md:text-xl font-display italic mb-6">{tx.heroSub}</p>
+          <p className="flex items-center gap-3 text-[#0567A6] text-lg md:text-xl before:h-0.5 before:w-[30px] before:shrink-0 before:bg-[#C4873A] mb-6">{tx.heroSub}</p>
             <p className="text-[#52647C] text-[calc(1rem+2pt)] leading-relaxed mb-3 max-w-xl">{tx.heroDesc}</p>
             <div className="flex max-w-2xl flex-wrap gap-2">
               {tx.trustItems.map((item) => (
@@ -254,35 +254,35 @@ function Home() {
               ))}
             </div>
           </div>
-          <Link href="/nursing" className="group block lg:col-start-2 lg:row-start-1 lg:row-span-2 overflow-hidden rounded-[1.75rem] border border-[#DDE6F0] bg-white shadow-[0_22px_60px_rgba(16,33,59,0.12)] transition-colors hover:border-[#C4873A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4873A]">
+          <Link href="/nursing" className="group block lg:col-start-2 lg:row-start-1 lg:row-span-2 overflow-hidden rounded-[1.75rem] border border-[#DDE6F0] bg-white shadow-[0_22px_60px_rgba(16,33,59,0.12)] transition-colors hover:border-[#006FB7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006FB7]">
             <Image src="/nursing-career.png" alt={lang === "zh" ? "两位身穿蓝色制服的护士，AI 生成示意图" : "Two nurses in blue scrubs, AI-generated illustration"} width={1536} height={1024} sizes="(min-width: 1280px) 550px, (min-width: 1024px) 45vw, 100vw" className="h-44 w-full object-cover object-top sm:h-56" />
             <div className="p-5 sm:p-6">
-              <p className="mb-3 text-xs uppercase tracking-[0.18em] text-[#9B6727]">{lang === "zh" ? "学习 · 工作 · 移民" : "Study · Work · Immigrate"}</p>
+              <p className="mb-3 text-xs uppercase tracking-[0.18em] text-[#006EAE]">{lang === "zh" ? "学习 · 工作 · 移民" : "Study · Work · Immigrate"}</p>
               <h2 className="font-display text-2xl leading-snug text-[#10213B]">{lang === "zh" ? "您的加拿大护理生涯，从这里开始" : "Your nursing career in Canada starts here"}</h2>
               <p className="mt-4 text-base leading-relaxed text-[#52647C]">{lang === "zh" ? "面向中国护理毕业生及在职护士，探索通往加拿大 BC 省列治文的职业发展之路。" : "A pathway from China to Richmond, British Columbia. Explore an opportunity for nursing graduates and experienced nurses."}</p>
-              <span className="mt-4 inline-flex items-center gap-2 text-base font-medium text-[#9B6727] group-hover:underline">{lang === "zh" ? "了解护理项目" : "Explore the nursing pathway"} <span aria-hidden="true">→</span></span>
+              <span className="mt-4 inline-flex items-center gap-2 text-base font-medium text-[#006EAE] group-hover:underline">{lang === "zh" ? "了解护理项目" : "Explore the nursing pathway"} <span aria-hidden="true">→</span></span>
               <p className="mt-4 text-xs text-[#718096]">{lang === "zh" ? "AI 生成示意图" : "AI-generated illustration"}</p>
             </div>
           </Link>
           <div className="min-w-0 lg:col-start-1 lg:row-start-2">
             {heroFormState === "success" ? (
-              <div className="flex items-center gap-3 rounded-2xl border border-[#C4873A]/40 bg-white/80 px-6 py-4 backdrop-blur">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C4873A] text-white text-sm">✓</span>
+              <div className="flex items-center gap-3 rounded-2xl border border-[#006FB7]/40 bg-white/80 px-6 py-4 backdrop-blur">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#006FB7] text-white text-sm">✓</span>
                 <p className="text-sm font-medium text-[#10213B]">{tx.heroMiniSuccess}</p>
               </div>
             ) : (
               <form onSubmit={handleHeroSubmit} className="w-full max-w-xl">
                 <div className="flex flex-col gap-2 sm:flex-row">
-                  <input required type="text" name="name" placeholder={tx.heroMiniName} className="h-12 min-w-0 flex-1 rounded-full border border-[#C7D2E0] bg-white/90 px-5 text-sm text-[#10213B] placeholder-[#9AAAB8] outline-none backdrop-blur focus:border-[#C4873A]" />
-                  <input required type="tel" name="phone" placeholder={tx.heroMiniPhone} className="h-12 min-w-0 flex-1 rounded-full border border-[#C7D2E0] bg-white/90 px-5 text-sm text-[#10213B] placeholder-[#9AAAB8] outline-none backdrop-blur focus:border-[#C4873A]" />
+                  <input required type="text" name="name" placeholder={tx.heroMiniName} className="h-12 min-w-0 sm:flex-1 rounded-full border border-[#C7D2E0] bg-white/90 px-5 text-sm text-[#10213B] placeholder-[#9AAAB8] outline-none backdrop-blur focus:border-[#006FB7]" />
+                  <input required type="tel" name="phone" placeholder={tx.heroMiniPhone} className="h-12 min-w-0 sm:flex-1 rounded-full border border-[#C7D2E0] bg-white/90 px-5 text-sm text-[#10213B] placeholder-[#9AAAB8] outline-none backdrop-blur focus:border-[#006FB7]" />
                 </div>
                 <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                  <select required name="service" className="h-12 min-w-0 flex-1 rounded-full border border-[#C7D2E0] bg-white/90 px-5 text-sm text-[#10213B] outline-none backdrop-blur focus:border-[#C4873A]">
+                  <select required name="service" className="h-12 min-w-0 sm:flex-1 rounded-full border border-[#C7D2E0] bg-white/90 px-5 text-sm text-[#10213B] outline-none backdrop-blur focus:border-[#006FB7]">
                     <option value="">{tx.heroMiniService}</option>
                     <option value="Nursing career pathway">{lang === "zh" ? "护士赴加拿大项目" : "Nursing career pathway"}</option>
                     {tx.services.map(s => <option key={s.title} value={s.title}>{s.title}</option>)}
                   </select>
-                  <button type="submit" disabled={heroFormState === "submitting"} className="h-12 shrink-0 rounded-full bg-[#C4873A] px-6 text-base font-medium text-white shadow-[0_16px_36px_rgba(196,135,58,0.32)] transition-colors hover:bg-[#A06A20] disabled:opacity-60">
+                  <button type="submit" disabled={heroFormState === "submitting"} className="h-12 shrink-0 rounded-full bg-[#006FB7] px-6 text-base font-semibold text-white shadow-[0_9px_20px_rgba(0,114,186,0.21)] transition-colors hover:bg-[#00538B] disabled:opacity-60">
                     {heroFormState === "submitting" ? "..." : tx.heroMiniBtn}
                   </button>
                 </div>
@@ -305,7 +305,7 @@ function Home() {
             { num: "5.0 ★", label: tx.stat3 },
           ].map((s) => (
             <div key={s.label} className="text-center px-4 py-4 sm:py-0">
-              <p className="font-display text-3xl font-medium text-[#10213B] mb-1">{s.num}</p>
+              <p className="font-display text-3xl font-semibold text-[#056EAF] mb-1">{s.num}</p>
               <p className="text-[10px] tracking-[0.2em] uppercase text-[#718096]">{s.label}</p>
             </div>
           ))}
@@ -316,15 +316,15 @@ function Home() {
       <section className="py-24 px-5 sm:px-6 bg-[#F7F9FC]" id="services">
         <div className="max-w-7xl mx-auto">
           <div className="mb-16">
-            <p className="text-[11px] tracking-[0.34em] uppercase text-[#9B6727] mb-4">{tx.servicesTag}</p>
+            <p className="text-[11px] tracking-[0.34em] uppercase text-[#006EAE] mb-4">{tx.servicesTag}</p>
             <h2 className="font-display text-4xl md:text-5xl font-medium text-[#1B2B4E]">{tx.servicesTitle}</h2>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {tx.services.map((s) => (
-              <article key={s.title} className="flex min-h-[16rem] flex-col rounded-2xl border border-[#DDE6F0] bg-white p-7 shadow-[0_14px_40px_rgba(16,33,59,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#C4873A]">
+              <article key={s.title} className="flex min-h-[16rem] flex-col rounded-2xl border border-[#DDE6F0] bg-white p-7 shadow-[0_14px_40px_rgba(16,33,59,0.05)] transition duration-300 hover:-translate-y-1 hover:border-[#006FB7]">
                 <p className="font-display text-3xl font-light text-[#C4873A] mb-4">{s.num}</p>
                 <h3 className="mb-3 text-base font-medium text-[#1B2B4E]">
-                  <Link href={s.href} className="transition-colors hover:text-[#C4873A]">
+                  <Link href={s.href} className="transition-colors hover:text-[#006FB7]">
                     {s.title}
                   </Link>
                 </h3>
@@ -332,13 +332,13 @@ function Home() {
                 {"links" in s && s.links && (
                   <div className="mt-5 flex flex-wrap gap-2">
                     {s.links.map((link) => (
-                      <Link key={link.href} href={link.href} className="rounded-full border border-[#DDE6F0] px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[#52647C] transition-colors hover:border-[#C4873A] hover:text-[#C4873A]">
+                      <Link key={link.href} href={link.href} className="rounded-full border border-[#DDE6F0] px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[#52647C] transition-colors hover:border-[#006FB7] hover:text-[#006FB7]">
                         {link.label}
                       </Link>
                     ))}
                   </div>
                 )}
-                <Link href={s.href} className="mt-auto pt-6 text-[10px] uppercase tracking-[0.2em] text-[#C4873A] transition-colors hover:text-[#9B6727]">
+                <Link href={s.href} className="mt-auto pt-6 text-[10px] uppercase tracking-[0.2em] text-[#006FB7] transition-colors hover:text-[#00538B]">
                   {tx.serviceNote}
                 </Link>
               </article>
@@ -358,7 +358,7 @@ function Home() {
             {tx.steps.map((s, i) => (
               <div key={s.num} className="relative rounded-2xl border border-[#253957] bg-white/[0.04] p-7">
                 <p className="font-display text-4xl font-light text-[#C4873A] mb-4">{s.num}</p>
-                <h3 className="text-base font-medium text-white mb-3">{s.title}</h3>
+                <h3 className="text-base font-semibold text-white mb-3">{s.title}</h3>
                 <p className="text-[#A8B8D0] text-[calc(0.875rem+2pt)] leading-relaxed">{s.desc}</p>
                 {i < tx.steps.length - 1 && (
                   <span className="hidden md:block absolute top-8 -right-3 text-[#C4873A] text-lg z-10">→</span>
@@ -373,7 +373,7 @@ function Home() {
       <section className="py-24 px-5 sm:px-6 bg-white" id="about">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-start">
           <div>
-            <p className="text-[11px] tracking-[0.34em] uppercase text-[#9B6727] mb-4">{tx.aboutTag}</p>
+            <p className="text-[11px] tracking-[0.34em] uppercase text-[#006EAE] mb-4">{tx.aboutTag}</p>
             <h2 className="font-display text-4xl md:text-5xl font-medium text-[#1B2B4E] mb-8">{tx.aboutTitle}</h2>
             <p className="text-[#5A6A82] text-[calc(1rem+2pt)] leading-relaxed mb-4">{tx.aboutDesc1}</p>
             <p className="text-[#5A6A82] text-[calc(1rem+2pt)] leading-relaxed mb-10">{tx.aboutDesc2}</p>
@@ -412,7 +412,7 @@ function Home() {
               <figcaption className="px-6 py-5">
                 <p className="text-lg font-medium text-[#1B2B4E]">{lang === "zh" ? "我们的列治文办公室" : "Our Richmond Office"}</p>
                 <p className="mt-2 text-base leading-relaxed text-[#5A6A82]">{officeAddress}</p>
-                <a href={officeMapUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-medium text-[#9B6727] hover:underline">{tx.mapLink}</a>
+                <a href={officeMapUrl} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-medium text-[#006EAE] hover:underline">{tx.mapLink}</a>
               </figcaption>
             </figure>
 
@@ -424,7 +424,7 @@ function Home() {
       <section className="py-24 px-5 sm:px-6 bg-[#F7F9FC]">
         <div className="max-w-4xl mx-auto">
           <div className="mb-16">
-            <p className="text-[11px] tracking-[0.34em] uppercase text-[#9B6727] mb-4">{tx.faqTag}</p>
+            <p className="text-[11px] tracking-[0.34em] uppercase text-[#006EAE] mb-4">{tx.faqTag}</p>
             <h2 className="font-display text-4xl md:text-5xl font-medium text-[#1B2B4E]">{tx.faqTitle}</h2>
           </div>
           <div className="rounded-[2rem] border border-[#DDE6F0] bg-white px-5 sm:px-8 divide-y divide-[#E5E9F0] shadow-[0_16px_44px_rgba(16,33,59,0.06)]">
@@ -450,7 +450,7 @@ function Home() {
       <section className="py-24 px-5 sm:px-6 bg-white" id="testimonials">
         <div className="max-w-7xl mx-auto">
           <div className="mb-16">
-            <p className="text-[11px] tracking-[0.34em] uppercase text-[#9B6727] mb-4">{tx.testimonialsTag}</p>
+            <p className="text-[11px] tracking-[0.34em] uppercase text-[#006EAE] mb-4">{tx.testimonialsTag}</p>
             <h2 className="font-display text-4xl md:text-5xl font-medium text-[#10213B]">{tx.testimonialsTitle}</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-8 items-stretch">
@@ -462,7 +462,7 @@ function Home() {
                 <p className="text-[#52647C] text-[calc(1rem+2pt)] leading-relaxed mb-6 flex-1">&ldquo;{r.text}&rdquo;</p>
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-medium text-[#10213B]">{r.name}</p>
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#C4873A] border border-[#C4873A] px-2 py-1">{r.type}</span>
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#006EAE] border border-[#9AC9E9] px-2 py-1">{r.type}</span>
                 </div>
               </div>
             ))}
@@ -484,21 +484,21 @@ function Home() {
             <div className="mt-10 divide-y divide-[#2A3E60] rounded-[1.75rem] border border-[#2A3E60] bg-white/[0.04]">
               <div className="grid gap-2 px-5 py-5 sm:grid-cols-[6rem_1fr]">
                 <span className="text-[10px] uppercase tracking-[0.24em] text-[#C4873A]">{tx.phone}</span>
-                <a href="tel:+16042386686" className="text-sm text-white transition-colors hover:text-[#C4873A]">+1 (604) 238-6686</a>
+                <a href="tel:+16042386686" className="text-sm text-white transition-colors hover:text-[#9AC9E9]">+1 (604) 238-6686</a>
               </div>
               <div className="grid gap-2 px-5 py-5 sm:grid-cols-[6rem_1fr]">
                 <span className="text-[10px] uppercase tracking-[0.24em] text-[#C4873A]">{tx.email}</span>
-                <a href="mailto:jy.simon.ca@gmail.com" className="break-all text-sm text-white transition-colors hover:text-[#C4873A]">jy.simon.ca@gmail.com</a>
+                <a href="mailto:jy.simon.ca@gmail.com" className="break-all text-sm text-white transition-colors hover:text-[#9AC9E9]">jy.simon.ca@gmail.com</a>
               </div>
               <div className="grid gap-2 px-5 py-5 sm:grid-cols-[6rem_1fr]">
                 <span className="text-[10px] uppercase tracking-[0.24em] text-[#C4873A]">{tx.address}</span>
                 <div>
-                  <a href={officeMapUrl} target="_blank" rel="noreferrer" className="text-[calc(0.875rem+2pt)] leading-relaxed text-white transition-colors hover:text-[#C4873A]">
+                  <a href={officeMapUrl} target="_blank" rel="noreferrer" className="text-[calc(0.875rem+2pt)] leading-relaxed text-white transition-colors hover:text-[#9AC9E9]">
                     {officeAddress}
                   </a>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#A8B8D0]">{tx.visitNote}</span>
-                    <a href={officeMapUrl} target="_blank" rel="noreferrer" className="rounded-full border border-[#C4873A]/40 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#C4873A] transition-colors hover:bg-[#C4873A] hover:text-white">
+                    <a href={officeMapUrl} target="_blank" rel="noreferrer" className="rounded-full border border-[#006FB7]/40 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-[#9AC9E9] transition-colors hover:bg-[#006FB7] hover:text-white">
                       {tx.mapLink}
                     </a>
                   </div>
@@ -518,9 +518,9 @@ function Home() {
           </div>
 
           {formState === "success" ? (
-            <div className="flex min-h-[420px] items-center justify-center rounded-[2rem] border border-[#C4873A]/60 bg-white/[0.05] p-8 text-center shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
+            <div className="flex min-h-[420px] items-center justify-center rounded-[2rem] border border-[#006FB7]/60 bg-white/[0.05] p-8 text-center shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
               <div>
-                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#C4873A] text-white">
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#006FB7] text-white">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M5 12.5l4.2 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -531,19 +531,19 @@ function Home() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 rounded-[2rem] border border-[#2A3E60] bg-[#142846] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.18)] sm:p-8">
-              <input required type="text" name="name" placeholder={tx.formName} className="w-full rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#C4873A]" />
-              <input required type="tel" name="phone" placeholder={tx.formPhone} className="w-full rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#C4873A]" />
-              <input type="email" name="email" placeholder={tx.formEmail} className="w-full rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#C4873A]" />
-              <select required name="service" className="w-full rounded-2xl border border-[#314765] bg-[#1B3658] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-[#C4873A]">
+              <input required type="text" name="name" placeholder={tx.formName} className="w-full rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#006FB7]" />
+              <input required type="tel" name="phone" placeholder={tx.formPhone} className="w-full rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#006FB7]" />
+              <input type="email" name="email" placeholder={tx.formEmail} className="w-full rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#006FB7]" />
+              <select required name="service" className="w-full rounded-2xl border border-[#314765] bg-[#1B3658] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-[#006FB7]">
                 <option value="">{tx.formService}</option>
                 <option value="Nursing career pathway">{lang === "zh" ? "护士赴加拿大项目" : "Nursing career pathway"}</option>
                 {tx.services.map(s => <option key={s.title} value={s.title}>{s.title}</option>)}
               </select>
-              <textarea name="message" rows={5} placeholder={tx.formMsg} className="w-full resize-none rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#C4873A]" />
+              <textarea name="message" rows={5} placeholder={tx.formMsg} className="w-full resize-none rounded-2xl border border-[#314765] bg-white/[0.06] px-4 py-3 text-sm text-white placeholder-[#7F91AA] outline-none transition-colors focus:border-[#006FB7]" />
               {formState === "error" && (
                 <p className="text-sm text-red-300">{tx.formError}</p>
               )}
-              <button type="submit" disabled={formState === "submitting"} className="w-full rounded-full bg-[#C4873A] py-4 text-base font-medium text-white transition-colors hover:bg-[#A06A20] disabled:opacity-60">
+              <button type="submit" disabled={formState === "submitting"} className="w-full rounded-full bg-[#006FB7] py-4 text-base font-semibold text-white transition-colors hover:bg-[#00538B] disabled:opacity-60">
                 {formState === "submitting" ? tx.formSubmitting : tx.formBtn}
               </button>
               <p className="text-center text-xs leading-relaxed text-[#7F91AA]">{tx.responseNote}</p>
